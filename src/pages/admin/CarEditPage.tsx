@@ -8,6 +8,7 @@ import Select, { Option } from "../../components/Select";
 
 
 import { MAX_IMAGE_SIZE_BYTES } from "../../utils/imageUpload";
+import { invalidateCarQueries } from "../../utils/invalidateCarQueries";
 import {
     Status,
     CarUpdate,
@@ -829,6 +830,7 @@ const resizeImage = (file: Blob | File, maxWidth: number = 1920): Promise<Blob> 
 
 /* ===================== IMAGE MANAGER ===================== */
 const CarImagesManager = ({ carId }: { carId: string }) => {
+    const queryClient = useQueryClient();
     /* ===================== QUERY ===================== */
     const { data: images = [], refetch } = useGetApiCarImagesCarId(carId);
 
@@ -836,8 +838,8 @@ const CarImagesManager = ({ carId }: { carId: string }) => {
     const { mutate: upload, isPending: isUploading } =
         usePostApiCarImagesCarIdUpload({
             mutation: {
-                onSuccess: () => {
-                    refetch();
+                onSuccess: async () => {
+                    await Promise.all([refetch(), invalidateCarQueries(queryClient)]);
                     setFiles([]);
                     setPrimaryIndex(null);
                 },
@@ -845,11 +847,11 @@ const CarImagesManager = ({ carId }: { carId: string }) => {
         });
 
     const { mutate: deleteImage } = useDeleteApiCarImagesImageId({
-        mutation: { onSuccess: () => refetch() },
+        mutation: { onSuccess: () => Promise.all([refetch(), invalidateCarQueries(queryClient)]).then(() => undefined) },
     });
 
     const { mutate: setPrimary } = usePatchApiCarImagesImageIdSetPrimary({
-        mutation: { onSuccess: () => refetch() },
+        mutation: { onSuccess: () => Promise.all([refetch(), invalidateCarQueries(queryClient)]).then(() => undefined) },
     });
 
     /* ===================== LOCAL STATE ===================== */

@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
+import { invalidateCarQueries } from "../../utils/invalidateCarQueries";
 
 import Select, { Option } from "../../components/Select";
 import { Steering } from "../../types";
@@ -58,6 +60,7 @@ const statusOptions: Option<Status>[] = [
 
 const CarCreatePage = () => {
     const navigate = useNavigate();
+    const queryClient = useQueryClient();
 
     /* ===================== STATE ===================== */
     const [brandId, setBrandId] = useState<string>("");
@@ -186,7 +189,10 @@ const CarCreatePage = () => {
     /* ===================== MUTATION ===================== */
     const { mutate, isPending } = usePostApiCars({
         mutation: {
-            onSuccess: () => navigate("/admin/cars"),
+            onSuccess: async () => {
+                await invalidateCarQueries(queryClient);
+                navigate("/admin/cars");
+            },
             onError: (error: Error & { payload?: { error?: string } }) => {
                 const message = error.payload?.error ?? "Failed to create car";
                 alert(message);
