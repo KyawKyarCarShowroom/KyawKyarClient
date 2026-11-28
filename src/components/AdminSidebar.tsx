@@ -196,8 +196,8 @@ const AdminSidebar = ({
                         onClick={() => onMobileClose && onMobileClose()}
                     />
 
-                    <aside className="absolute left-0 top-0 bottom-0 w-64 bg-white border-r shadow-lg z-50 flex flex-col">
-                        <div className="h-14 flex items-center justify-between px-4 border-b">
+                    <aside className="absolute left-0 top-0 bottom-0 z-50 flex max-h-[100dvh] w-64 flex-col bg-white border-r shadow-lg">
+                        <div className="h-14 shrink-0 flex items-center justify-between px-4 border-b">
                             <Link to="/" className="flex items-center gap-2">
                                 <img src={logo} alt="ကျော်ကြား car showroom" className="h-9 object-contain" />
                                 <span className="text-sm font-semibold text-slate-700">Admin</span>
@@ -211,7 +211,7 @@ const AdminSidebar = ({
                             </button>
                         </div>
 
-                        <nav className="flex-1 px-3 py-4 space-y-1">
+                        <nav className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4 space-y-1">
                             <MenuItem to="/admin" icon={LayoutDashboard} label="Dashboard" collapsed={false} end onNavigate={onMobileClose} />
                             <MenuItem to="/admin/cars" icon={Car} label="Cars" collapsed={false} onNavigate={onMobileClose} />
                             <MenuItem to="/admin/brands" icon={Tag} label="Brands & Models" collapsed={false} onNavigate={onMobileClose} />
@@ -230,14 +230,14 @@ const AdminSidebar = ({
                             )}
                         </nav>
 
-                        <div className="px-3 py-3 border-t space-y-1">
+                        <div className="shrink-0 border-t px-3 pt-3 pb-[calc(0.75rem_+_env(safe-area-inset-bottom,0px))]">
                             <button
                                 onClick={() => {
                                     onMobileClose?.();
                                     handleLogout();
                                 }}
                                 className={`
-                                    w-full flex items-center gap-3 px-3 py-2.5 rounded-lg
+                                    min-h-11 w-full flex items-center gap-3 px-3 py-2.5 rounded-lg
                                     text-sm text-slate-600 hover:bg-red-50 hover:text-red-600
                                     transition
                                 `}

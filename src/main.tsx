@@ -11,7 +11,6 @@ import i18n from './i18n';
 
 const pathLang = window.location.pathname.split('/')[1];
 if (pathLang === 'my' || pathLang === 'en') {
-  console.log('path lang', pathLang)
   i18n.changeLanguage(pathLang);
 }
 
