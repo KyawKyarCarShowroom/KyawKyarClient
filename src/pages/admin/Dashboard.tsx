@@ -33,7 +33,7 @@ const Dashboard = () => {
         { title: "Total Models", value: data?.totalModels ?? 0, path: "/admin/brands" },
         { title: "Build Types", value: data?.totalBuildTypes ?? 0, path: "/admin/build-types" },
         { title: "Showrooms", value: data?.totalShowrooms ?? 0, path: "/admin/showrooms" },
-        { title: "Colors", value: data?.totalColors ?? 0, path: "/admin/vehicle-specs" },
+        { title: "Colors", value: data?.totalColors ?? 0, path: "/admin/vehicle-specs?tab=colors" },
         { title: "Sell Requests", value: data?.totalSellRequests ?? 0, path: "/admin/sell-requests" },
         { title: "Footer Banners", value: data?.totalBanners ?? 0, path: "/admin/banners" },
         { title: "Promo Banners", value: promoBannersCount, path: "/admin/promo-banners" },

@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import ColorsTab from "./components/ColorsTab";
 import { Plus, Pencil, Trash2, MoreVertical } from "lucide-react";
 
 import {
@@ -21,58 +23,49 @@ type ApiError = { payload?: { error?: string } };
 
 const PAGE_LIMIT = 13;
 
-type TabKey = "fuel" | "transmission" | "priceFilter";
+const tabs = [
+  { key: "fuel", label: "Fuel Types" },
+  { key: "transmission", label: "Transmission Types" },
+  { key: "priceFilter", label: "Price Filter" },
+  { key: "colors", label: "Colors" },
+] as const;
 
 const VehicleSpecs: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<TabKey>("fuel");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab = tabs.find(({ key }) => key === searchParams.get("tab"))?.key ?? "fuel";
 
   return (
     <div className="bg-[#F8F9FB] px-4 py-6 md:p-8 h-full overflow-y-auto">
       {/* Header */}
       <div className="mb-6">
         <h1 className="text-2xl font-semibold text-gray-900">Vehicle Specifications</h1>
-        <p className="text-sm text-gray-500 mt-1">Manage fuel types, transmission types, and price filter range</p>
+        <p className="text-sm text-gray-500 mt-1">Manage fuel types, transmission types, colors, and price filter range</p>
       </div>
 
       {/* Tabs */}
       <div className="mb-4 border-b border-gray-200">
-        <nav className="-mb-px flex gap-6" aria-label="Tabs">
-          <button
-            onClick={() => setActiveTab("fuel")}
-            className={`whitespace-nowrap py-3 px-1 border-b-2 text-sm font-medium transition-colors ${
-              activeTab === "fuel"
-                ? "border-black text-black"
-                : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-            }`}
-          >
-            Fuel Types
-          </button>
-          <button
-            onClick={() => setActiveTab("transmission")}
-            className={`whitespace-nowrap py-3 px-1 border-b-2 text-sm font-medium transition-colors ${
-              activeTab === "transmission"
-                ? "border-black text-black"
-                : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-            }`}
-          >
-            Transmission Types
-          </button>
-          <button
-            onClick={() => setActiveTab("priceFilter")}
-            className={`whitespace-nowrap py-3 px-1 border-b-2 text-sm font-medium transition-colors ${
-              activeTab === "priceFilter"
-                ? "border-black text-black"
-                : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-            }`}
-          >
-            Price Filter
-          </button>
+        <nav className="-mb-px flex gap-6 overflow-x-auto" aria-label="Vehicle specifications">
+          {tabs.map(({ key, label }) => (
+            <button
+              key={key}
+              onClick={() => setSearchParams({ tab: key })}
+              aria-pressed={activeTab === key}
+              className={`whitespace-nowrap py-3 px-1 border-b-2 text-sm font-medium transition-colors ${
+                activeTab === key ? "border-black text-black" : "border-transparent text-gray-500 hover:text-gray-700"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
         </nav>
       </div>
 
       {/* Content */}
       <div className="bg-white rounded-2xl shadow-sm">
-        {activeTab === "fuel" ? <FuelTypesTab /> : activeTab === "transmission" ? <TransmissionTypesTab /> : <PriceFilterTab />}
+        {activeTab === "fuel" && <FuelTypesTab />}
+        {activeTab === "transmission" && <TransmissionTypesTab />}
+        {activeTab === "priceFilter" && <PriceFilterTab />}
+        {activeTab === "colors" && <ColorsTab />}
       </div>
     </div>
   );
