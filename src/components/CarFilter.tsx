@@ -1,6 +1,6 @@
 import React from 'react';
 import { FilterOptions } from '../types';
-import { brands as localBrands, fuelTypes as localFuelTypes, transmissions as localTransmissions, brandModels as localBrandModels } from '../data/cars';
+import { fuelTypes as localFuelTypes, transmissions as localTransmissions } from '../data/cars';
 import { Filter, X } from 'lucide-react';
 import { formatPriceLakhs } from '../utils/price';
 
@@ -58,8 +58,8 @@ const CarFilter: React.FC<CarFilterProps> = ({ filters, onFiltersChange, isOpen,
     });
   };
 
-  const brandsToShow = serverBrands && serverBrands.length > 0 ? serverBrands : localBrands;
-  const brandModelsRaw = serverBrandModels && Object.keys(serverBrandModels).length > 0 ? serverBrandModels : localBrandModels;
+  const brandsToShow = serverBrands ?? [];
+  const brandModelsRaw = serverBrandModels ?? {};
 
   const normalizeModelsForBrand = (brandKey?: string) => {
     if (!brandKey) return [] as { id: string; name: string; carCount?: number }[];

@@ -33,7 +33,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [user]);
 
   const login = (user: User) => {
-    console.log("Logging in user:", user);
     if (user.accessToken) {
       client.defaults.headers.common['Authorization'] = `Bearer ${user.accessToken}`;
       try {
@@ -89,7 +88,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     mutation: {
       onSuccess: (data: PostApiAuthRefresh200) => {
         if (data.username !==  undefined && data.accessToken !== undefined && data.needPasswordChange !== undefined && data.role !== undefined) {
-          console.log('Tokens are defined')
           
           login({username: data.username,accessToken: data.accessToken,needPasswordChange: data.needPasswordChange, role: data.role as Role, resetPassword: data.resetPassword ?? false, recoverCodesSaved: data.recoverCodesSaved ?? false});
         } 
